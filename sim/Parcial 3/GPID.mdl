@@ -21,10 +21,11 @@ __MWOPC_PART_BEGIN__ /[Content_Types].xml
   <Override ContentType="application/vnd.mathworks.simulink.ScheduleCore+xml" PartName="/simulink/ScheduleCore.xml"/>
   <Override ContentType="application/vnd.mathworks.simulink.ScheduleEditor+xml" PartName="/simulink/ScheduleEditor.xml"/>
   <Override ContentType="application/vnd.mathworks.stateflow.chart+xml" PartName="/simulink/stateflow/chart_24.xml"/>
-  <Override ContentType="application/vnd.mathworks.stateflow.chart+xml" PartName="/simulink/stateflow/chart_35.xml"/>
+  <Override ContentType="application/vnd.mathworks.stateflow.chart+xml" PartName="/simulink/stateflow/chart_33.xml"/>
   <Override ContentType="application/vnd.mathworks.stateflow.machine+xml" PartName="/simulink/stateflow/machine.xml"/>
   <Override ContentType="application/vnd.mathworks.simulink.mdl+xml" PartName="/simulink/systems/system_28.xml"/>
   <Override ContentType="application/vnd.mathworks.simulink.mdl+xml" PartName="/simulink/systems/system_29.xml"/>
+  <Override ContentType="application/vnd.mathworks.simulink.mdl+xml" PartName="/simulink/systems/system_56.xml"/>
   <Override ContentType="application/vnd.mathworks.simulink.mdl+xml" PartName="/simulink/systems/system_root.xml"/>
 </Types>
 
@@ -47,9 +48,9 @@ __MWOPC_PART_BEGIN__ /metadata/coreProperties.xml
   <cp:category>model</cp:category>
   <dcterms:created xsi:type="dcterms:W3CDTF">2026-12-02T15:37:07Z</dcterms:created>
   <dc:creator>nesti</dc:creator>
-  <cp:lastModifiedBy>nesti</cp:lastModifiedBy>
-  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-02T15:55:38Z</dcterms:modified>
-  <cp:revision>1.4</cp:revision>
+  <cp:lastModifiedBy>Yahoff</cp:lastModifiedBy>
+  <dcterms:modified xsi:type="dcterms:W3CDTF">2026-12-03T15:42:34Z</dcterms:modified>
+  <cp:revision>1.5</cp:revision>
   <cp:version>R2026b</cp:version>
 </cp:coreProperties>
 
@@ -71,11 +72,11 @@ __MWOPC_PART_BEGIN__ /metadata/mwcorePropertiesReleaseInfo.xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Version information for MathWorks R2026b Release -->
 <MathWorks_version_info>
-  <version>26.2.0.3433840</version>
+  <version>26.2.0.3386108</version>
   <release>R2026b</release>
-  <description>Update 1</description>
-  <date>Oct 16 2026</date>
-  <checksum>4265391219</checksum>
+  <description></description>
+  <date>Sep 08 2026</date>
+  <checksum>1659818251</checksum>
 </MathWorks_version_info>
 
 __MWOPC_PART_BEGIN__ /simulink/_rels/blockDiagram.json.rels
@@ -147,7 +148,7 @@ __MWOPC_PART_BEGIN__ /simulink/blockDiagram.json
       }
     },
     "ConfigManagerSettings":{
-      "ModelVersionFormat":"%<AutoIncrement:1.4>",
+      "ModelVersionFormat":"%<AutoIncrement:1.5>",
       "ModifiedByFormat":"%<Auto>",
       "ModifiedDateFormat":"%<Auto>"
     },
@@ -188,7 +189,6 @@ __MWOPC_PART_BEGIN__ /simulink/blockDiagram.json
 }
 __MWOPC_PART_BEGIN__ /simulink/configSet0.json
 {
-  "_dynamic_properties":{},
   "_id":"1",
   "_mw_element_name":"ConfigSet",
   "_mw_element_type":"COSObject",
@@ -448,7 +448,7 @@ __MWOPC_PART_BEGIN__ /simulink/stateflow/_rels/machine.xml.rels
 <?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="chart_24" Target="chart_24.xml" Type="http://schemas.mathworks.com/simulinkModel/2018/relationships/stateflowMachine"/>
-  <Relationship Id="chart_35" Target="chart_35.xml" Type="http://schemas.mathworks.com/simulinkModel/2018/relationships/stateflowMachine"/>
+  <Relationship Id="chart_33" Target="chart_33.xml" Type="http://schemas.mathworks.com/simulinkModel/2018/relationships/stateflowMachine"/>
 </Relationships>
 
 __MWOPC_PART_BEGIN__ /simulink/stateflow/chart_24.xml
@@ -476,16 +476,21 @@ __MWOPC_PART_BEGIN__ /simulink/stateflow/chart_24.xml
       <P Name="decomposition">CLUSTER_STATE</P>
       <eml>
         <P Name="isEML">1</P>
-        <P Name="script">function [dx1, dx2, y] = Planta(x1, x2, u)
+        <P Name="script">function [dx, y] = Planta(x, u)
+
+x1 = x(1);
+x2 = x(2);
 
 dx1 = x2;
 dx2 = 2*x1 + 3*x2 + u;
+
+dx = [dx1;dx2];
 
 y = x1;
 </P>
       </eml>
     </state>
-    <data SSID="9" name="x1">
+    <data SSID="9" name="x">
       <P Name="scope">INPUT_DATA</P>
       <props>
         <array>
@@ -505,51 +510,11 @@ y = x1;
       </props>
       <P Name="dataType">Inherit: Same as Simulink</P>
     </data>
-    <data SSID="10" name="x2">
-      <P Name="scope">INPUT_DATA</P>
-      <props>
-        <array>
-          <P Name="size">-1</P>
-        </array>
-        <type>
-          <P Name="method">SF_INHERITED_TYPE</P>
-          <P Name="primitive">SF_DOUBLE_TYPE</P>
-          <P Name="isSigned">1</P>
-          <P Name="wordLength">16</P>
-        </type>
-        <P Name="complexity">SF_COMPLEX_INHERITED</P>
-        <P Name="frame">SF_FRAME_INHERITED</P>
-        <unit>
-          <P Name="name">inherit</P>
-        </unit>
-      </props>
-      <P Name="dataType">Inherit: Same as Simulink</P>
-    </data>
-    <data SSID="6" name="dx1">
+    <data SSID="6" name="dx">
       <P Name="scope">OUTPUT_DATA</P>
       <props>
         <array>
-          <P Name="size">-1</P>
-        </array>
-        <type>
-          <P Name="method">SF_INHERITED_TYPE</P>
-          <P Name="primitive">SF_DOUBLE_TYPE</P>
-          <P Name="isSigned">1</P>
-          <P Name="wordLength">16</P>
-        </type>
-        <P Name="complexity">SF_COMPLEX_INHERITED</P>
-        <P Name="frame">SF_FRAME_NO</P>
-        <unit>
-          <P Name="name">inherit</P>
-        </unit>
-      </props>
-      <P Name="dataType">Inherit: Same as Simulink</P>
-    </data>
-    <data SSID="7" name="dx2">
-      <P Name="scope">OUTPUT_DATA</P>
-      <props>
-        <array>
-          <P Name="size">-1</P>
+          <P Name="size">2</P>
         </array>
         <type>
           <P Name="method">SF_INHERITED_TYPE</P>
@@ -628,12 +593,12 @@ y = x1;
   </Children>
 </chart>
 
-__MWOPC_PART_BEGIN__ /simulink/stateflow/chart_35.xml
+__MWOPC_PART_BEGIN__ /simulink/stateflow/chart_33.xml
 <?xml version="1.0" encoding="utf-8"?>
-<chart id="35">
+<chart id="33">
   <P Name="name">MATLAB Function</P>
   <P Name="screen">[1 1 3600 1200 1.180555555555556]</P>
-  <P Name="viewObj">35</P>
+  <P Name="viewObj">33</P>
   <P Name="ssIdHighWaterMark">22</P>
   <P Name="decomposition">CLUSTER_CHART</P>
   <P Name="type">EML_CHART</P>
@@ -648,7 +613,7 @@ __MWOPC_PART_BEGIN__ /simulink/stateflow/chart_35.xml
       <P Name="position">[18 64.5 118 66]</P>
       <P Name="fontSize">12</P>
       <P Name="superState">SUBCHART</P>
-      <P Name="subviewer">35</P>
+      <P Name="subviewer">33</P>
       <P Name="type">FUNC_STATE</P>
       <P Name="decomposition">CLUSTER_STATE</P>
       <eml>
@@ -827,7 +792,7 @@ u = ddr + u_pid + u_estados;
       </dst>
       <P Name="midPoint">[23.5747 24.9468]</P>
       <P Name="dataLimits">[21.175 25.975 14.625 42.575]</P>
-      <P Name="subviewer">35</P>
+      <P Name="subviewer">33</P>
       <P Name="drawStyle">SMART</P>
       <slide>
         <P Name="sticky">BOTH_STICK</P>
@@ -836,7 +801,7 @@ u = ddr + u_pid + u_estados;
     </transition>
     <junction SSID="3">
       <P Name="position">[23.5747 49.5747 7]</P>
-      <P Name="subviewer">35</P>
+      <P Name="subviewer">33</P>
       <P Name="type">CONNECTIVE_JUNCTION</P>
     </junction>
   </Children>
@@ -848,22 +813,22 @@ __MWOPC_PART_BEGIN__ /simulink/stateflow/machine.xml
   <machine id="23">
     <P Name="sfVersion">82650000</P>
     <Children>
-      <target id="47" name="sfun">
+      <target id="45" name="sfun">
         <P Name="description">Default Simulink S-Function Target.</P>
       </target>
       <chart Ref="chart_24"/>
-      <chart Ref="chart_35"/>
+      <chart Ref="chart_33"/>
     </Children>
   </machine>
-  <instance id="34">
+  <instance id="32">
     <P Name="machine">23</P>
     <P Name="name">MATLAB Function1</P>
     <P Name="chart">24</P>
   </instance>
-  <instance id="46">
+  <instance id="44">
     <P Name="machine">23</P>
     <P Name="name">MATLAB Function</P>
-    <P Name="chart">35</P>
+    <P Name="chart">33</P>
   </instance>
 </Stateflow>
 
@@ -872,6 +837,7 @@ __MWOPC_PART_BEGIN__ /simulink/systems/_rels/system_root.xml.rels
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
   <Relationship Id="system_28" Target="system_28.xml" Type="http://schemas.mathworks.com/simulink/2010/relationships/system"/>
   <Relationship Id="system_29" Target="system_29.xml" Type="http://schemas.mathworks.com/simulink/2010/relationships/system"/>
+  <Relationship Id="system_56" Target="system_56.xml" Type="http://schemas.mathworks.com/simulink/2010/relationships/system"/>
 </Relationships>
 
 __MWOPC_PART_BEGIN__ /simulink/systems/system_28.xml
@@ -990,19 +956,14 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_29.xml
 <?xml version="1.0" encoding="utf-8"?>
 <System>
   <P Name="SIDHighWatermark">34</P>
-  <Block BlockType="Inport" Name="x1" SID="29::31">
+  <Block BlockType="Inport" Name="x" SID="29::31">
     <P Name="Position">[20, 101, 40, 119]</P>
     <P Name="ZOrder">22</P>
   </Block>
-  <Block BlockType="Inport" Name="x2" SID="29::32">
-    <P Name="Position">[20, 136, 40, 154]</P>
-    <P Name="ZOrder">23</P>
-    <P Name="Port">2</P>
-  </Block>
   <Block BlockType="Inport" Name="u" SID="29::1">
-    <P Name="Position">[20, 171, 40, 189]</P>
+    <P Name="Position">[20, 136, 40, 154]</P>
     <P Name="ZOrder">-1</P>
-    <P Name="Port">3</P>
+    <P Name="Port">2</P>
     <PortProperties>
       <Port Type="out" Index="1">
         <P Name="PropagatedSignals">u</P>
@@ -1011,101 +972,263 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_29.xml
   </Block>
   <Block BlockType="Demux" Name=" Demux " SID="29::26">
     <PortCounts in="1" out="1"/>
-    <P Name="Position">[270, 245, 320, 285]</P>
+    <P Name="Position">[270, 230, 320, 270]</P>
     <P Name="ZOrder">17</P>
     <P Name="Outputs">1</P>
   </Block>
   <Block BlockType="S-Function" Name=" SFunction " SID="29::25">
     <P Name="Tag">Stateflow S-Function 1</P>
-    <PortCounts in="3" out="4"/>
-    <P Name="Position">[180, 107, 230, 208]</P>
+    <PortCounts in="2" out="3"/>
+    <P Name="Position">[180, 110, 230, 190]</P>
     <P Name="ZOrder">16</P>
     <P Name="FunctionName">sf_sfun</P>
-    <P Name="PortCounts">[3 4]</P>
+    <P Name="PortCounts">[2 3]</P>
     <P Name="SFunctionDeploymentMode">off</P>
     <P Name="EnableBusSupport">off</P>
     <P Name="SFcnIsStateOwnerBlock">off</P>
     <PortProperties>
       <Port Type="out" Index="2">
-        <P Name="Name">dx1</P>
+        <P Name="Name">dx</P>
       </Port>
       <Port Type="out" Index="3">
-        <P Name="Name">dx2</P>
-      </Port>
-      <Port Type="out" Index="4">
         <P Name="Name">y</P>
       </Port>
     </PortProperties>
   </Block>
   <Block BlockType="Terminator" Name=" Terminator " SID="29::27">
-    <P Name="Position">[460, 256, 480, 274]</P>
+    <P Name="Position">[460, 241, 480, 259]</P>
     <P Name="ZOrder">18</P>
   </Block>
-  <Block BlockType="Outport" Name="dx1" SID="29::28">
+  <Block BlockType="Outport" Name="dx" SID="29::28">
     <P Name="Position">[460, 101, 480, 119]</P>
     <P Name="ZOrder">19</P>
   </Block>
-  <Block BlockType="Outport" Name="dx2" SID="29::29">
+  <Block BlockType="Outport" Name="y" SID="29::5">
     <P Name="Position">[460, 136, 480, 154]</P>
-    <P Name="ZOrder">20</P>
+    <P Name="ZOrder">-5</P>
     <P Name="Port">2</P>
   </Block>
-  <Block BlockType="Outport" Name="y" SID="29::5">
-    <P Name="Position">[460, 171, 480, 189]</P>
-    <P Name="ZOrder">-5</P>
-    <P Name="Port">3</P>
-  </Block>
   <Line>
-    <P Name="ZOrder">1</P>
+    <P Name="ZOrder">9</P>
     <P Name="Src">29::31#out:1</P>
+    <P Name="Points">[80, 0; 0, 20]</P>
     <P Name="Dst">29::25#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">2</P>
-    <P Name="Src">29::32#out:1</P>
-    <P Name="Points">[80, 0; 0, 15]</P>
+    <P Name="ZOrder">10</P>
+    <P Name="Src">29::1#out:1</P>
+    <P Name="Points">[39, 0; 0, 25]</P>
     <P Name="Dst">29::25#in:2</P>
   </Line>
   <Line>
-    <P Name="ZOrder">3</P>
-    <P Name="Src">29::1#out:1</P>
-    <P Name="Points">[39, 0; 0, 15]</P>
-    <P Name="Dst">29::25#in:3</P>
-  </Line>
-  <Line>
-    <P Name="Name">dx1</P>
-    <P Name="ZOrder">4</P>
+    <P Name="Name">dx</P>
+    <P Name="ZOrder">11</P>
     <P Name="Labels">[0, 0]</P>
     <P Name="Src">29::25#out:2</P>
-    <P Name="Points">[55, 0; 0, -35]</P>
+    <P Name="Points">[73, 0; 0, -40]</P>
     <P Name="Dst">29::28#in:1</P>
   </Line>
   <Line>
-    <P Name="Name">dx2</P>
-    <P Name="ZOrder">5</P>
+    <P Name="Name">y</P>
+    <P Name="ZOrder">12</P>
     <P Name="Labels">[0, 0]</P>
     <P Name="Src">29::25#out:3</P>
-    <P Name="Points">[111, 0; 0, -25]</P>
-    <P Name="Dst">29::29#in:1</P>
-  </Line>
-  <Line>
-    <P Name="Name">y</P>
-    <P Name="ZOrder">6</P>
-    <P Name="Labels">[0, 0]</P>
-    <P Name="Src">29::25#out:4</P>
-    <P Name="Points">[166, 0; 0, -15]</P>
+    <P Name="Points">[147, 0; 0, -30]</P>
     <P Name="Dst">29::5#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">7</P>
+    <P Name="ZOrder">13</P>
     <P Name="Src">29::26#out:1</P>
     <P Name="Dst">29::27#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">8</P>
+    <P Name="ZOrder">14</P>
     <P Name="Src">29::25#out:1</P>
-    <P Name="Points">[15, 0; 0, 145]</P>
+    <P Name="Points">[15, 0; 0, 125]</P>
     <P Name="Dst">29::26#in:1</P>
+  </Line>
+</System>
+
+__MWOPC_PART_BEGIN__ /simulink/systems/system_56.xml
+<?xml version="1.0" encoding="utf-8"?>
+<System>
+  <Block BlockType="Inport" Name="In1" SID="57">
+    <P Name="Position">[20, 33, 50, 47]</P>
+    <P Name="ZOrder">100</P>
+  </Block>
+  <Block BlockType="Inport" Name="In2" SID="58">
+    <P Name="Position">[25, 213, 55, 227]</P>
+    <P Name="ZOrder">101</P>
+    <P Name="Port">2</P>
+  </Block>
+  <Block BlockType="Inport" Name="In3" SID="59">
+    <P Name="Position">[25, 293, 55, 307]</P>
+    <P Name="ZOrder">102</P>
+    <P Name="Port">3</P>
+  </Block>
+  <Block BlockType="Inport" Name="In4" SID="60">
+    <P Name="Position">[25, 348, 55, 362]</P>
+    <P Name="ZOrder">103</P>
+    <P Name="Port">4</P>
+  </Block>
+  <Block BlockType="Sum" Name="Add" SID="2">
+    <PortCounts in="2" out="1"/>
+    <P Name="Position">[240, 212, 270, 243]</P>
+    <P Name="ZOrder">55</P>
+    <P Name="IconShape">rectangular</P>
+    <P Name="Inputs">+-</P>
+  </Block>
+  <Block BlockType="Sum" Name="Add1" SID="3">
+    <PortCounts in="2" out="1"/>
+    <P Name="Position">[240, 307, 270, 338]</P>
+    <P Name="ZOrder">59</P>
+    <P Name="IconShape">rectangular</P>
+    <P Name="Inputs">+-</P>
+  </Block>
+  <Block BlockType="Demux" Name="Demux1" SID="54">
+    <PortCounts in="1" out="2"/>
+    <P Name="Position">[85, 281, 90, 319]</P>
+    <P Name="ZOrder">99</P>
+    <P Name="Outputs">2</P>
+  </Block>
+  <Block BlockType="Derivative" Name="Derivative" SID="4">
+    <P Name="Position">[275, 75, 305, 105]</P>
+    <P Name="ZOrder">52</P>
+  </Block>
+  <Block BlockType="Derivative" Name="Derivative1" SID="35">
+    <P Name="Position">[335, 125, 365, 155]</P>
+    <P Name="ZOrder">82</P>
+  </Block>
+  <Block BlockType="Integrator" Name="Integrator2" SID="43">
+    <PortCounts in="1" out="1"/>
+    <P Name="Position">[400, 215, 430, 245]</P>
+    <P Name="ZOrder">90</P>
+  </Block>
+  <Block BlockType="TransferFcn" Name="Transfer Fcn" SID="15">
+    <P Name="Position">[180, 22, 240, 58]</P>
+    <P Name="ZOrder">50</P>
+    <P Name="Denominator">[1 1]</P>
+  </Block>
+  <Block BlockType="Outport" Name="Out1" SID="61">
+    <P Name="Position">[470, 33, 500, 47]</P>
+    <P Name="ZOrder">104</P>
+  </Block>
+  <Block BlockType="Outport" Name="Out2" SID="62">
+    <P Name="Position">[470, 83, 500, 97]</P>
+    <P Name="ZOrder">105</P>
+    <P Name="Port">2</P>
+  </Block>
+  <Block BlockType="Outport" Name="Out3" SID="63">
+    <P Name="Position">[470, 133, 500, 147]</P>
+    <P Name="ZOrder">106</P>
+    <P Name="Port">3</P>
+  </Block>
+  <Block BlockType="Outport" Name="Out4" SID="64">
+    <P Name="Position">[470, 223, 500, 237]</P>
+    <P Name="ZOrder">107</P>
+    <P Name="Port">4</P>
+  </Block>
+  <Block BlockType="Outport" Name="Out5" SID="65">
+    <P Name="Position">[470, 273, 500, 287]</P>
+    <P Name="ZOrder">108</P>
+    <P Name="Port">5</P>
+  </Block>
+  <Block BlockType="Outport" Name="Out6" SID="66">
+    <P Name="Position">[470, 323, 500, 337]</P>
+    <P Name="ZOrder">109</P>
+    <P Name="Port">6</P>
+  </Block>
+  <Line>
+    <P Name="ZOrder">4</P>
+    <P Name="Src">2#out:1</P>
+    <P Name="Points">[9, 0]</P>
+    <Branch>
+      <P Name="ZOrder">107</P>
+      <P Name="Points">[0, 50]</P>
+      <P Name="Dst">65#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">49</P>
+      <P Name="Points">[0, -37; 89, 0; 0, 37]</P>
+      <P Name="Dst">43#in:1</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">98</P>
+    <P Name="Src">54#out:2</P>
+    <P Name="Points">[33, 0; 0, 43; 97, 0]</P>
+    <P Name="Dst">3#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">99</P>
+    <P Name="Src">57#out:1</P>
+    <P Name="Dst">15#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">11</P>
+    <P Name="Src">4#out:1</P>
+    <P Name="Points">[3, 0]</P>
+    <Branch>
+      <P Name="ZOrder">104</P>
+      <P Name="Dst">62#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">38</P>
+      <P Name="Points">[0, 50]</P>
+      <P Name="Dst">35#in:1</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">100</P>
+    <P Name="Src">58#out:1</P>
+    <P Name="Dst">2#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">9</P>
+    <P Name="Src">15#out:1</P>
+    <P Name="Points">[5, 0]</P>
+    <Branch>
+      <P Name="ZOrder">103</P>
+      <P Name="Dst">61#in:1</P>
+    </Branch>
+    <Branch>
+      <P Name="ZOrder">8</P>
+      <P Name="Points">[0, 50]</P>
+      <P Name="Dst">4#in:1</P>
+    </Branch>
+  </Line>
+  <Line>
+    <P Name="ZOrder">102</P>
+    <P Name="Src">60#out:1</P>
+    <P Name="Points">[49, 0; 0, -40]</P>
+    <P Name="Dst">3#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">106</P>
+    <P Name="Src">43#out:1</P>
+    <P Name="Dst">64#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">96</P>
+    <P Name="Src">54#out:1</P>
+    <P Name="Points">[33, 0; 0, -27; 92, 0; 0, -28]</P>
+    <P Name="Dst">2#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">105</P>
+    <P Name="Src">35#out:1</P>
+    <P Name="Dst">63#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">101</P>
+    <P Name="Src">59#out:1</P>
+    <P Name="Dst">54#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">108</P>
+    <P Name="Src">3#out:1</P>
+    <P Name="Points">[95, 0; 0, 5]</P>
+    <P Name="Dst">66#in:1</P>
   </Line>
 </System>
 
@@ -1113,50 +1236,22 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
 <?xml version="1.0" encoding="utf-8"?>
 <System>
   <P Name="ReportName">simulink-default.rpt</P>
-  <P Name="SIDHighWatermark">51</P>
-  <Block BlockType="Sum" Name="Add" SID="2">
-    <PortCounts in="2" out="1"/>
-    <P Name="Position">[290, 452, 320, 483]</P>
-    <P Name="ZOrder">55</P>
-    <P Name="IconShape">rectangular</P>
-    <P Name="Inputs">+-</P>
-  </Block>
-  <Block BlockType="Sum" Name="Add1" SID="3">
-    <PortCounts in="2" out="1"/>
-    <P Name="Position">[290, 532, 320, 563]</P>
-    <P Name="ZOrder">59</P>
-    <P Name="IconShape">rectangular</P>
-    <P Name="Inputs">+-</P>
-  </Block>
-  <Block BlockType="Derivative" Name="Derivative" SID="4">
-    <P Name="Position">[370, 330, 400, 360]</P>
-    <P Name="ZOrder">52</P>
-  </Block>
-  <Block BlockType="Derivative" Name="Derivative1" SID="35">
-    <P Name="Position">[430, 380, 460, 410]</P>
-    <P Name="ZOrder">82</P>
-  </Block>
-  <Block BlockType="Display" Name="Display" SID="5">
-    <PortCounts in="1"/>
-    <P Name="Position">[355, 495, 445, 525]</P>
-    <P Name="ZOrder">62</P>
-    <P Name="Decimation">1</P>
-  </Block>
-  <Block BlockType="Display" Name="Display1" SID="34">
-    <PortCounts in="1"/>
-    <P Name="Position">[355, 575, 445, 605]</P>
-    <P Name="ZOrder">81</P>
-    <P Name="Decimation">1</P>
+  <P Name="SIDHighWatermark">66</P>
+  <Block BlockType="Demux" Name="Demux" SID="52">
+    <PortCounts in="1" out="2"/>
+    <P Name="Position">[610, 341, 615, 379]</P>
+    <P Name="ZOrder">97</P>
+    <P Name="Outputs">2</P>
   </Block>
   <Block BlockType="From" Name="From" SID="17">
-    <P Name="Position">[870, 336, 910, 364]</P>
+    <P Name="Position">[870, 356, 910, 384]</P>
     <P Name="ZOrder">69</P>
-    <P Name="GotoTag">x1</P>
+    <P Name="GotoTag">x</P>
   </Block>
-  <Block BlockType="From" Name="From1" SID="18">
-    <P Name="Position">[870, 391, 910, 419]</P>
-    <P Name="ZOrder">70</P>
-    <P Name="GotoTag">x2</P>
+  <Block BlockType="From" Name="From1" SID="53">
+    <P Name="Position">[545, 346, 585, 374]</P>
+    <P Name="ZOrder">98</P>
+    <P Name="GotoTag">x</P>
   </Block>
   <Block BlockType="From" Name="From10" SID="40">
     <P Name="Position">[600, 461, 640, 489]</P>
@@ -1173,44 +1268,9 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
     <P Name="ZOrder">89</P>
     <P Name="GotoTag">ddr</P>
   </Block>
-  <Block BlockType="From" Name="From14" SID="46">
-    <P Name="Position">[1205, 331, 1245, 359]</P>
-    <P Name="ZOrder">93</P>
-    <P Name="GotoTag">u</P>
-    <PortProperties>
-      <Port Type="out" Index="1">
-        <P Name="PropagatedSignals">u</P>
-      </Port>
-    </PortProperties>
-  </Block>
   <Block BlockType="From" Name="From15" SID="47">
     <P Name="Position">[1205, 381, 1245, 409]</P>
     <P Name="ZOrder">95</P>
-    <P Name="GotoTag">x1</P>
-  </Block>
-  <Block BlockType="From" Name="From16" SID="48">
-    <P Name="Position">[1205, 416, 1245, 444]</P>
-    <P Name="ZOrder">96</P>
-    <P Name="GotoTag">r</P>
-  </Block>
-  <Block BlockType="From" Name="From2" SID="19">
-    <P Name="Position">[870, 446, 910, 474]</P>
-    <P Name="ZOrder">71</P>
-    <P Name="GotoTag">u</P>
-    <PortProperties>
-      <Port Type="out" Index="1">
-        <P Name="PropagatedSignals">u</P>
-      </Port>
-    </PortProperties>
-  </Block>
-  <Block BlockType="From" Name="From3" SID="6">
-    <P Name="Position">[215, 446, 255, 474]</P>
-    <P Name="ZOrder">54</P>
-    <P Name="GotoTag">r</P>
-  </Block>
-  <Block BlockType="From" Name="From4" SID="7">
-    <P Name="Position">[215, 481, 255, 509]</P>
-    <P Name="ZOrder">56</P>
     <P Name="GotoTag">y</P>
     <PortProperties>
       <Port Type="out" Index="1">
@@ -1218,25 +1278,25 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
       </Port>
     </PortProperties>
   </Block>
+  <Block BlockType="From" Name="From16" SID="48">
+    <P Name="Position">[1205, 416, 1245, 444]</P>
+    <P Name="ZOrder">96</P>
+    <P Name="GotoTag">r</P>
+  </Block>
+  <Block BlockType="From" Name="From2" SID="55">
+    <P Name="Position">[185, 456, 225, 484]</P>
+    <P Name="ZOrder">100</P>
+    <P Name="GotoTag">x</P>
+  </Block>
+  <Block BlockType="From" Name="From3" SID="6">
+    <P Name="Position">[185, 411, 225, 439]</P>
+    <P Name="ZOrder">54</P>
+    <P Name="GotoTag">r</P>
+  </Block>
   <Block BlockType="From" Name="From5" SID="8">
-    <P Name="Position">[215, 526, 255, 554]</P>
+    <P Name="Position">[185, 501, 225, 529]</P>
     <P Name="ZOrder">58</P>
     <P Name="GotoTag">dr</P>
-  </Block>
-  <Block BlockType="From" Name="From6" SID="9">
-    <P Name="Position">[215, 561, 255, 589]</P>
-    <P Name="ZOrder">60</P>
-    <P Name="GotoTag">x2</P>
-  </Block>
-  <Block BlockType="From" Name="From7" SID="37">
-    <P Name="Position">[600, 326, 640, 354]</P>
-    <P Name="ZOrder">84</P>
-    <P Name="GotoTag">x1</P>
-  </Block>
-  <Block BlockType="From" Name="From8" SID="38">
-    <P Name="Position">[600, 371, 640, 399]</P>
-    <P Name="ZOrder">85</P>
-    <P Name="GotoTag">x2</P>
   </Block>
   <Block BlockType="From" Name="From9" SID="39">
     <P Name="Position">[600, 416, 640, 444]</P>
@@ -1244,71 +1304,50 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
     <P Name="GotoTag">e</P>
   </Block>
   <Block BlockType="Goto" Name="Goto" SID="10">
-    <P Name="Position">[425, 280, 465, 310]</P>
+    <P Name="Position">[445, 355, 485, 385]</P>
     <P Name="ZOrder">51</P>
     <P Name="GotoTag">r</P>
   </Block>
   <Block BlockType="Goto" Name="Goto1" SID="22">
-    <P Name="Position">[1135, 335, 1175, 365]</P>
+    <P Name="Position">[1135, 355, 1175, 385]</P>
     <P Name="ZOrder">67</P>
-    <P Name="GotoTag">x1</P>
-  </Block>
-  <Block BlockType="Goto" Name="Goto2" SID="23">
-    <P Name="Position">[1135, 390, 1175, 420]</P>
-    <P Name="ZOrder">68</P>
-    <P Name="GotoTag">x2</P>
+    <P Name="GotoTag">x</P>
   </Block>
   <Block BlockType="Goto" Name="Goto3" SID="24">
-    <P Name="Position">[1135, 445, 1175, 475]</P>
+    <P Name="Position">[1135, 440, 1175, 470]</P>
     <P Name="ZOrder">72</P>
     <P Name="GotoTag">y</P>
   </Block>
   <Block BlockType="Goto" Name="Goto4" SID="11">
-    <P Name="Position">[425, 330, 465, 360]</P>
+    <P Name="Position">[445, 385, 485, 415]</P>
     <P Name="ZOrder">53</P>
     <P Name="GotoTag">dr</P>
   </Block>
   <Block BlockType="Goto" Name="Goto5" SID="12">
-    <P Name="Position">[355, 455, 395, 485]</P>
+    <P Name="Position">[445, 475, 485, 505]</P>
     <P Name="ZOrder">57</P>
     <P Name="GotoTag">e</P>
   </Block>
   <Block BlockType="Goto" Name="Goto6" SID="13">
-    <P Name="Position">[355, 535, 395, 565]</P>
+    <P Name="Position">[445, 505, 485, 535]</P>
     <P Name="ZOrder">61</P>
     <P Name="GotoTag">de</P>
   </Block>
-  <Block BlockType="Goto" Name="Goto7" SID="25">
-    <P Name="Position">[815, 440, 855, 470]</P>
-    <P Name="ZOrder">75</P>
-    <P Name="GotoTag">u</P>
-  </Block>
   <Block BlockType="Goto" Name="Goto8" SID="36">
-    <P Name="Position">[485, 380, 525, 410]</P>
+    <P Name="Position">[445, 415, 485, 445]</P>
     <P Name="ZOrder">83</P>
     <P Name="GotoTag">ddr</P>
   </Block>
   <Block BlockType="Goto" Name="Goto9" SID="44">
-    <P Name="Position">[505, 455, 545, 485]</P>
+    <P Name="Position">[445, 445, 485, 475]</P>
     <P Name="ZOrder">91</P>
     <P Name="GotoTag">ei</P>
   </Block>
   <Block BlockType="Integrator" Name="Integrator" SID="26">
     <PortCounts in="1" out="1"/>
-    <P Name="Position">[1075, 335, 1105, 365]</P>
+    <P Name="Position">[1075, 355, 1105, 385]</P>
     <P Name="ZOrder">65</P>
     <P Name="InitialCondition">3</P>
-  </Block>
-  <Block BlockType="Integrator" Name="Integrator1" SID="27">
-    <PortCounts in="1" out="1"/>
-    <P Name="Position">[1075, 390, 1105, 420]</P>
-    <P Name="ZOrder">66</P>
-    <P Name="InitialCondition">-2</P>
-  </Block>
-  <Block BlockType="Integrator" Name="Integrator2" SID="43">
-    <PortCounts in="1" out="1"/>
-    <P Name="Position">[450, 455, 480, 485]</P>
-    <P Name="ZOrder">90</P>
   </Block>
   <Block BlockType="SubSystem" Name="MATLAB Function" SID="28">
     <PortCounts in="6" out="1"/>
@@ -1327,8 +1366,8 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
     <System Ref="system_28"/>
   </Block>
   <Block BlockType="SubSystem" Name="MATLAB Function1" SID="29">
-    <PortCounts in="3" out="3"/>
-    <P Name="Position">[940, 319, 1045, 491]</P>
+    <PortCounts in="2" out="2"/>
+    <P Name="Position">[940, 326, 1045, 499]</P>
     <P Name="ZOrder">64</P>
     <P Name="ErrorFcn">Stateflow.Translate.translate</P>
     <P Name="PermitHierarchicalResolution">ExplicitOnly</P>
@@ -1337,164 +1376,55 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
     <P Name="ContentPreviewEnabled">on</P>
     <PortProperties>
       <Port Type="out" Index="1">
-        <P Name="PropagatedSignals">dx1</P>
+        <P Name="PropagatedSignals">dx</P>
       </Port>
       <Port Type="out" Index="2">
-        <P Name="PropagatedSignals">dx2</P>
-      </Port>
-      <Port Type="out" Index="3">
         <P Name="PropagatedSignals">y</P>
       </Port>
     </PortProperties>
     <System Ref="system_29"/>
   </Block>
-  <Block BlockType="Scope" Name="Scope" SID="49">
-    <PortCounts in="1"/>
-    <P Name="Position">[1290, 329, 1320, 361]</P>
-    <P Name="ZOrder">92</P>
-    <P Name="GraphicalSettings">{&quot;Style&quot;:{&quot;BackgroundColor&quot;:[0.12941176470588237,0.12941176470588237,0.12941176470588237],&quot;AxesColor&quot;:[0.07058823529411765,0.07058823529411765,0.07058823529411765],&quot;LabelsColor&quot;:[0.8509803921568627,0.8509803921568627,0.8509803921568627],&quot;PreserveColors&quot;:false,&quot;Visible&quot;:[true],&quot;LineStyle&quot;:[&quot;-&quot;],&quot;LineWidth&quot;:[1.5],&quot;BarWidth&quot;:[0.9],&quot;LineColor&quot;:[&quot;auto&quot;],&quot;LineFaceAlpha&quot;:[1],&quot;LineEdgeAlpha&quot;:[1],&quot;Marker&quot;:[&quot;none&quot;],&quot;FontSize&quot;:8.5,&quot;LineTrueColor&quot;:[[1,0.9098039215686274,0.39215686274509803]],&quot;ChannelNames&quot;:&quot;&quot;,&quot;DefaultLegendLabel&quot;:[&quot;&lt;u&gt;&quot;],&quot;PlotType&quot;:&quot;Auto&quot;,&quot;NumLinesForDisplays&quot;:[1],&quot;OffsetView&quot;:true,&quot;LineLabels&quot;:[&quot;&lt;u&gt;&quot;],&quot;MinimizeControls&quot;:false,&quot;LineCache&quot;:null},&quot;MeasurementChannel&quot;:0,&quot;DateTimeAxisProperties&quot;:{&quot;ShowTAxisDateTime&quot;:false},&quot;AxesScalingProperties&quot;:{&quot;AxesScaling&quot;:&quot;Manual&quot;,&quot;ExpandOnly&quot;:true,&quot;AxesScalingNumUpdates&quot;:10,&quot;ScaleAxesLimitsAtStop&quot;:true,&quot;YAxisDataRange&quot;:80,&quot;AlignYAxis&quot;:&quot;Center&quot;,&quot;AutoScaleXAxisLimits&quot;:false,&quot;XAxisDataRange&quot;:100,&quot;AlignXAxis&quot;:&quot;Center&quot;},&quot;DisplayProperties&quot;:{&quot;DisplayLayoutDimensions&quot;:[1,1],&quot;DisplayPropertyDefaults&quot;:{&quot;MaxYLimMag&quot;:21.586127884240735,&quot;MaxYLimReal&quot;:21.586127884240735,&quot;MinYLimMag&quot;:0,&quot;MinYLimReal&quot;:-4.740649941755403,&quot;PlotAsMagnitudePhase&quot;:false,&quot;ShowGrid&quot;:true,&quot;ShowLegend&quot;:false,&quot;Title&quot;:&quot;%&lt;SignalLabel&gt;&quot;,&quot;YLabel&quot;:&quot;&quot;},&quot;DisplayContentCache&quot;:{&quot;Title&quot;:&quot;&quot;,&quot;LinePropertiesCache&quot;:{},&quot;UserDefinedChannelNames&quot;:{},&quot;PlotMagPhase&quot;:0},&quot;SerializedDisplays&quot;:[{&quot;Title&quot;:&quot;%&lt;SignalLabel&gt;&quot;,&quot;LinePropertiesCache&quot;:{},&quot;UserDefinedChannelNames&quot;:{},&quot;PlotMagPhase&quot;:0,&quot;MaxYLimMag&quot;:21.586127884240735,&quot;MaxYLimReal&quot;:21.586127884240735,&quot;MinYLimMag&quot;:0,&quot;MinYLimReal&quot;:-4.740649941755403,&quot;PlotAsMagnitudePhase&quot;:false,&quot;ShowGrid&quot;:true,&quot;ShowLegend&quot;:false,&quot;YLabel&quot;:&quot;&quot;,&quot;NumLines&quot;:1,&quot;ShowContent&quot;:1,&quot;Placement&quot;:0}],&quot;ColorOrder&quot;:[&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;]}}</P>
-    <P Name="WindowPosition">[1.000000,1.000000,1920.000000,1057.000000,]</P>
-    <P Name="ScopeFrameLocation">window</P>
-    <P Name="WasSavedAsWebScope">on</P>
-    <P Name="Floating">off</P>
-    <P Name="MultipleDisplayCache">[{&quot;MaxYLimMag&quot;:856.23653144718264,&quot;MaxYLimReal&quot;:856.23653144718264,&quot;MinYLimMag&quot;:0,&quot;MinYLimReal&quot;:-680.01351770091139,&quot;PlotAsMagnitudePhase&quot;:false,&quot;ShowGrid&quot;:true,&quot;ShowLegend&quot;:false,&quot;Title&quot;:&quot;%&lt;SignalLabel&gt;&quot;,&quot;YLabel&quot;:&quot;&quot;}]</P>
-    <P Name="NumInputPorts">1</P>
-    <P Name="ActiveDisplayYMinimum">-680.01351770091139</P>
-    <P Name="ActiveDisplayYMaximum">856.23653144718264</P>
-  </Block>
   <Block BlockType="Scope" Name="Scope1" SID="50">
     <PortCounts in="2"/>
     <P Name="Position">[1290, 386, 1320, 419]</P>
     <P Name="ZOrder">94</P>
-    <P Name="GraphicalSettings">{&quot;Style&quot;:{&quot;BackgroundColor&quot;:[0.12941176470588237,0.12941176470588237,0.12941176470588237],&quot;AxesColor&quot;:[0.07058823529411765,0.07058823529411765,0.07058823529411765],&quot;LabelsColor&quot;:[0.8509803921568627,0.8509803921568627,0.8509803921568627],&quot;PreserveColors&quot;:false,&quot;Visible&quot;:[true,true],&quot;LineStyle&quot;:[&quot;-&quot;,&quot;-&quot;],&quot;LineWidth&quot;:[1.5,1.5],&quot;BarWidth&quot;:[0.9,0.9],&quot;LineColor&quot;:[&quot;auto&quot;,&quot;auto&quot;],&quot;LineFaceAlpha&quot;:[1,1],&quot;LineEdgeAlpha&quot;:[1,1],&quot;Marker&quot;:[&quot;none&quot;,&quot;none&quot;],&quot;FontSize&quot;:8.5,&quot;LineTrueColor&quot;:[[1,0.9098039215686274,0.39215686274509803],[0.14901960784313725,0.5490196078431373,0.8666666666666667]],&quot;ChannelNames&quot;:&quot;&quot;,&quot;DefaultLegendLabel&quot;:[&quot;Integrator&quot;,&quot;Transfer Fcn&quot;],&quot;PlotType&quot;:&quot;Auto&quot;,&quot;NumLinesForDisplays&quot;:[2],&quot;OffsetView&quot;:true,&quot;LineLabels&quot;:[&quot;Integrator&quot;,&quot;Transfer Fcn&quot;],&quot;MinimizeControls&quot;:false,&quot;LineCache&quot;:null},&quot;MeasurementChannel&quot;:0,&quot;DateTimeAxisProperties&quot;:{&quot;ShowTAxisDateTime&quot;:false},&quot;AxesScalingProperties&quot;:{&quot;AxesScaling&quot;:&quot;Manual&quot;,&quot;ExpandOnly&quot;:true,&quot;AxesScalingNumUpdates&quot;:10,&quot;ScaleAxesLimitsAtStop&quot;:false,&quot;YAxisDataRange&quot;:80,&quot;AlignYAxis&quot;:&quot;Center&quot;,&quot;AutoScaleXAxisLimits&quot;:false,&quot;XAxisDataRange&quot;:100,&quot;AlignXAxis&quot;:&quot;Center&quot;},&quot;DisplayProperties&quot;:{&quot;DisplayLayoutDimensions&quot;:[1,1],&quot;DisplayPropertyDefaults&quot;:{&quot;MaxYLimMag&quot;:5.6247434006949035,&quot;MaxYLimReal&quot;:5.6247434006949035,&quot;MinYLimMag&quot;:0,&quot;MinYLimReal&quot;:-0.6249714889661003,&quot;PlotAsMagnitudePhase&quot;:false,&quot;ShowGrid&quot;:true,&quot;ShowLegend&quot;:false,&quot;Title&quot;:&quot;%&lt;SignalLabel&gt;&quot;,&quot;YLabel&quot;:&quot;&quot;},&quot;DisplayContentCache&quot;:{&quot;Title&quot;:&quot;&quot;,&quot;LinePropertiesCache&quot;:{},&quot;UserDefinedChannelNames&quot;:{},&quot;PlotMagPhase&quot;:0},&quot;SerializedDisplays&quot;:[{&quot;Title&quot;:&quot;%&lt;SignalLabel&gt;&quot;,&quot;LinePropertiesCache&quot;:{},&quot;UserDefinedChannelNames&quot;:{},&quot;PlotMagPhase&quot;:0,&quot;MaxYLimMag&quot;:5.6247434006949035,&quot;MaxYLimReal&quot;:5.6247434006949035,&quot;MinYLimMag&quot;:0,&quot;MinYLimReal&quot;:-0.6249714889661003,&quot;PlotAsMagnitudePhase&quot;:false,&quot;ShowGrid&quot;:true,&quot;ShowLegend&quot;:false,&quot;YLabel&quot;:&quot;&quot;,&quot;NumLines&quot;:2,&quot;ShowContent&quot;:1,&quot;Placement&quot;:0}],&quot;ColorOrder&quot;:[&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;]}}</P>
+    <P Name="GraphicalSettings">{&quot;Style&quot;:{&quot;BackgroundColor&quot;:[0.12941176470588237,0.12941176470588237,0.12941176470588237],&quot;AxesColor&quot;:[0.07058823529411765,0.07058823529411765,0.07058823529411765],&quot;LabelsColor&quot;:[0.8509803921568627,0.8509803921568627,0.8509803921568627],&quot;PreserveColors&quot;:false,&quot;Visible&quot;:[true,true],&quot;LineStyle&quot;:[&quot;-&quot;,&quot;-&quot;],&quot;LineWidth&quot;:[1.5,1.5],&quot;BarWidth&quot;:[0.9,0.9],&quot;LineColor&quot;:[&quot;auto&quot;,&quot;auto&quot;],&quot;LineFaceAlpha&quot;:[1,1],&quot;LineEdgeAlpha&quot;:[1,1],&quot;Marker&quot;:[&quot;none&quot;,&quot;none&quot;],&quot;FontSize&quot;:8.5,&quot;LineTrueColor&quot;:[[1,0.9098039215686274,0.39215686274509803],[0.14901960784313725,0.5490196078431373,0.8666666666666667]],&quot;ChannelNames&quot;:&quot;&quot;,&quot;DefaultLegendLabel&quot;:[&quot;&lt;y&gt;&quot;,&quot;Subsystem/1&quot;],&quot;PlotType&quot;:&quot;Auto&quot;,&quot;NumLinesForDisplays&quot;:[2],&quot;OffsetView&quot;:true,&quot;LineLabels&quot;:[&quot;&lt;y&gt;&quot;,&quot;Subsystem/1&quot;],&quot;MinimizeControls&quot;:false,&quot;LineCache&quot;:null},&quot;MeasurementChannel&quot;:0,&quot;DateTimeAxisProperties&quot;:{&quot;ShowTAxisDateTime&quot;:false},&quot;AxesScalingProperties&quot;:{&quot;AxesScaling&quot;:&quot;Manual&quot;,&quot;ExpandOnly&quot;:true,&quot;AxesScalingNumUpdates&quot;:10,&quot;ScaleAxesLimitsAtStop&quot;:false,&quot;YAxisDataRange&quot;:80,&quot;AlignYAxis&quot;:&quot;Center&quot;,&quot;AutoScaleXAxisLimits&quot;:false,&quot;XAxisDataRange&quot;:100,&quot;AlignXAxis&quot;:&quot;Center&quot;},&quot;DisplayProperties&quot;:{&quot;DisplayLayoutDimensions&quot;:[1,1],&quot;DisplayPropertyDefaults&quot;:{&quot;MaxYLimMag&quot;:5.158796300060005,&quot;MaxYLimReal&quot;:5.158796300060005,&quot;MinYLimMag&quot;:0,&quot;MinYLimReal&quot;:-0.573199588895556,&quot;PlotAsMagnitudePhase&quot;:false,&quot;ShowGrid&quot;:true,&quot;ShowLegend&quot;:false,&quot;Title&quot;:&quot;%&lt;SignalLabel&gt;&quot;,&quot;YLabel&quot;:&quot;&quot;},&quot;DisplayContentCache&quot;:{&quot;Title&quot;:&quot;&quot;,&quot;LinePropertiesCache&quot;:{},&quot;UserDefinedChannelNames&quot;:{},&quot;PlotMagPhase&quot;:0},&quot;SerializedDisplays&quot;:[{&quot;Title&quot;:&quot;%&lt;SignalLabel&gt;&quot;,&quot;LinePropertiesCache&quot;:{},&quot;UserDefinedChannelNames&quot;:{},&quot;PlotMagPhase&quot;:0,&quot;MaxYLimMag&quot;:5.158796300060005,&quot;MaxYLimReal&quot;:5.158796300060005,&quot;MinYLimMag&quot;:0,&quot;MinYLimReal&quot;:-0.573199588895556,&quot;PlotAsMagnitudePhase&quot;:false,&quot;ShowGrid&quot;:true,&quot;ShowLegend&quot;:false,&quot;YLabel&quot;:&quot;&quot;,&quot;NumLines&quot;:2,&quot;ShowContent&quot;:1,&quot;Placement&quot;:0}],&quot;ColorOrder&quot;:[&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;]}}</P>
     <P Name="WindowPosition">[1.000000,1.000000,1920.000000,1057.000000,]</P>
     <P Name="Visible">on</P>
     <P Name="ScopeFrameLocation">window</P>
     <P Name="WasSavedAsWebScope">on</P>
     <P Name="Floating">off</P>
-    <P Name="MultipleDisplayCache">[{&quot;MaxYLimMag&quot;:5.158796300060005,&quot;MaxYLimReal&quot;:5.158796300060005,&quot;MinYLimMag&quot;:0,&quot;MinYLimReal&quot;:-0.573199588895556,&quot;PlotAsMagnitudePhase&quot;:false,&quot;ShowGrid&quot;:true,&quot;ShowLegend&quot;:false,&quot;Title&quot;:&quot;%&lt;SignalLabel&gt;&quot;,&quot;YLabel&quot;:&quot;&quot;}]</P>
+    <P Name="MultipleDisplayCache">[{&quot;MaxYLimMag&quot;:5.6247459539013613,&quot;MaxYLimReal&quot;:5.6247459539013613,&quot;MinYLimMag&quot;:0,&quot;MinYLimReal&quot;:-0.62497177265570669,&quot;PlotAsMagnitudePhase&quot;:false,&quot;ShowGrid&quot;:true,&quot;ShowLegend&quot;:false,&quot;Title&quot;:&quot;%&lt;SignalLabel&gt;&quot;,&quot;YLabel&quot;:&quot;&quot;}]</P>
     <P Name="NumInputPorts">2</P>
-    <P Name="ActiveDisplayYMinimum">-0.573199588895556</P>
-    <P Name="ActiveDisplayYMaximum">5.158796300060005</P>
+    <P Name="ActiveDisplayYMinimum">-0.62497177265570669</P>
+    <P Name="ActiveDisplayYMaximum">5.6247459539013613</P>
     <P Name="DataLoggingLimitDataPoints">on</P>
     <P Name="DataLoggingMaxPoints">5000000</P>
     <P Name="DataLoggingVariableName">ScopeData1</P>
   </Block>
   <Block BlockType="Step" Name="Step" SID="14">
-    <P Name="Position">[220, 280, 250, 310]</P>
+    <P Name="Position">[190, 365, 220, 395]</P>
     <P Name="ZOrder">49</P>
     <P Name="Time">0</P>
     <P Name="FinalValue">5</P>
     <P Name="SampleTime">0</P>
   </Block>
-  <Block BlockType="TransferFcn" Name="Transfer Fcn" SID="15">
-    <P Name="Position">[275, 277, 335, 313]</P>
-    <P Name="ZOrder">50</P>
-    <P Name="Denominator">[1 1]</P>
+  <Block BlockType="SubSystem" Name="Subsystem" SID="56">
+    <PortCounts in="4" out="6"/>
+    <P Name="Position">[280, 355, 410, 535]</P>
+    <P Name="ZOrder">101</P>
+    <P Name="ContentPreviewEnabled">on</P>
+    <System Ref="system_56"/>
   </Block>
   <Line>
-    <P Name="ZOrder">1</P>
-    <P Name="Src">8#out:1</P>
-    <P Name="Dst">3#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">4</P>
-    <P Name="Src">2#out:1</P>
-    <P Name="Points">[9, 0]</P>
-    <Branch>
-      <P Name="ZOrder">49</P>
-      <P Name="Points">[0, -37; 89, 0; 0, 37]</P>
-      <P Name="Dst">43#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">3</P>
-      <P Name="Points">[0, 40]</P>
-      <P Name="Dst">5#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">2</P>
-      <P Name="Dst">12#in:1</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">5</P>
-    <P Name="Src">3#out:1</P>
-    <P Name="Points">[9, 0]</P>
-    <Branch>
-      <P Name="ZOrder">34</P>
-      <P Name="Points">[0, 40]</P>
-      <P Name="Dst">34#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">33</P>
-      <P Name="Dst">13#in:1</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">6</P>
-    <P Name="Src">7#out:1</P>
-    <P Name="Points">[10, 0; 0, -20]</P>
-    <P Name="Dst">2#in:2</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">9</P>
-    <P Name="Src">15#out:1</P>
-    <P Name="Points">[5, 0]</P>
-    <Branch>
-      <P Name="ZOrder">8</P>
-      <P Name="Points">[0, 50]</P>
-      <P Name="Dst">4#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">7</P>
-      <P Name="Dst">10#in:1</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">10</P>
-    <P Name="Src">9#out:1</P>
-    <P Name="Points">[10, 0; 0, -20]</P>
-    <P Name="Dst">3#in:2</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">12</P>
-    <P Name="Src">14#out:1</P>
-    <P Name="Dst">15#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">13</P>
-    <P Name="Src">6#out:1</P>
-    <P Name="Dst">2#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">14</P>
-    <P Name="Src">19#out:1</P>
-    <P Name="Dst">29#in:3</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">15</P>
-    <P Name="Src">18#out:1</P>
-    <P Name="Dst">29#in:2</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">17</P>
-    <P Name="Src">29#out:2</P>
-    <P Name="Dst">27#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">18</P>
+    <P Name="ZOrder">85</P>
     <P Name="Src">28#out:1</P>
-    <P Name="Dst">25#in:1</P>
+    <P Name="Dst">29#in:2</P>
   </Line>
   <Line>
     <P Name="ZOrder">19</P>
     <P Name="Src">26#out:1</P>
     <P Name="Dst">22#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">20</P>
-    <P Name="Src">27#out:1</P>
-    <P Name="Dst">23#in:1</P>
   </Line>
   <Line>
     <P Name="ZOrder">23</P>
@@ -1508,36 +1438,19 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
   </Line>
   <Line>
     <P Name="ZOrder">25</P>
-    <P Name="Src">29#out:3</P>
+    <P Name="Src">29#out:2</P>
     <P Name="Dst">24#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">35</P>
-    <P Name="Src">35#out:1</P>
-    <P Name="Dst">36#in:1</P>
-  </Line>
-  <Line>
-    <P Name="ZOrder">11</P>
-    <P Name="Src">4#out:1</P>
-    <P Name="Points">[3, 0]</P>
-    <Branch>
-      <P Name="ZOrder">38</P>
-      <P Name="Points">[0, 50]</P>
-      <P Name="Dst">35#in:1</P>
-    </Branch>
-    <Branch>
-      <P Name="ZOrder">37</P>
-      <P Name="Dst">11#in:1</P>
-    </Branch>
-  </Line>
-  <Line>
-    <P Name="ZOrder">40</P>
-    <P Name="Src">37#out:1</P>
+    <P Name="ZOrder">87</P>
+    <P Name="Src">52#out:1</P>
+    <P Name="Points">[20, 0; 0, -10]</P>
     <P Name="Dst">28#in:1</P>
   </Line>
   <Line>
-    <P Name="ZOrder">41</P>
-    <P Name="Src">38#out:1</P>
+    <P Name="ZOrder">90</P>
+    <P Name="Src">52#out:2</P>
+    <P Name="Points">[20, 0; 0, 15]</P>
     <P Name="Dst">28#in:2</P>
   </Line>
   <Line>
@@ -1561,25 +1474,70 @@ __MWOPC_PART_BEGIN__ /simulink/systems/system_root.xml
     <P Name="Dst">28#in:4</P>
   </Line>
   <Line>
-    <P Name="ZOrder">50</P>
-    <P Name="Src">43#out:1</P>
-    <P Name="Dst">44#in:1</P>
-  </Line>
-  <Line>
     <P Name="ZOrder">52</P>
     <P Name="Src">48#out:1</P>
     <P Name="Points">[17, 0; 0, -20]</P>
     <P Name="Dst">50#in:2</P>
   </Line>
   <Line>
-    <P Name="ZOrder">53</P>
-    <P Name="Src">46#out:1</P>
-    <P Name="Dst">49#in:1</P>
-  </Line>
-  <Line>
     <P Name="ZOrder">54</P>
     <P Name="Src">47#out:1</P>
     <P Name="Dst">50#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">91</P>
+    <P Name="Src">53#out:1</P>
+    <P Name="Dst">52#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">99</P>
+    <P Name="Src">14#out:1</P>
+    <P Name="Dst">56#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">100</P>
+    <P Name="Src">6#out:1</P>
+    <P Name="Dst">56#in:2</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">101</P>
+    <P Name="Src">55#out:1</P>
+    <P Name="Dst">56#in:3</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">102</P>
+    <P Name="Src">8#out:1</P>
+    <P Name="Dst">56#in:4</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">103</P>
+    <P Name="Src">56#out:1</P>
+    <P Name="Dst">10#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">104</P>
+    <P Name="Src">56#out:2</P>
+    <P Name="Dst">11#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">105</P>
+    <P Name="Src">56#out:3</P>
+    <P Name="Dst">36#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">106</P>
+    <P Name="Src">56#out:4</P>
+    <P Name="Dst">44#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">107</P>
+    <P Name="Src">56#out:5</P>
+    <P Name="Dst">12#in:1</P>
+  </Line>
+  <Line>
+    <P Name="ZOrder">108</P>
+    <P Name="Src">56#out:6</P>
+    <P Name="Dst">13#in:1</P>
   </Line>
 </System>
 
