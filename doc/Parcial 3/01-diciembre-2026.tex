@@ -1,0 +1,105 @@
+haciendo el cambio de variable
+
+\begin{equation*}
+    \begin{aligned}
+        \epsilon=&\int e dt = \epsilon_1\\
+        \dot{\epsilon} =& e = \epsilon_2 \\
+        \ddot{\epsilon} = &\dot{e} = \epsilon_3\\
+        \vdots\\
+        \epsilon^{n+1} =& e^{(n)} = \epsilon_{n+2}
+    \end{aligned}
+\end{equation*}
+
+de modo que
+
+\begin{equation*}
+   \begin{aligned}
+         \dot{\epsilon}_1=&\epsilon_2\\
+         \dot{\epsilon}_2=&\epsilon_3\\
+         \vdots\\
+         \dot{\epsilon}_n=&\epsilon_{n+1}\\
+         \dot{\epsilon}_{n+1}=&\epsilon_{n+2}=r^{(n)}
+   \end{aligned}
+\end{equation*}
+
+en forma matricial:
+
+\begin{equation*}
+    \dot{\epsilon}=A_e\epsilon+Fx+B_eu+Dr^{(n)}-a_1x_1-a_2x_2-\cdots-a_n x_n-u
+\end{equation*}
+
+donde
+
+\begin{equation*}
+    A_e=\begin{bmatrix}
+        0 & 1 & 0 & \cdots & 0 & 0\\
+        0 & 0 & 1 & \cdots & 0 & 0\\
+        \vdots & \vdots & \vdots & \ddots & \vdots & \vdots\\
+        0 & 0 & 0 & \cdots & 1 & 0\\
+        0 & 0 & 0 & \cdots & 0 & 1 \\
+        0 & 0 & 0 & \cdots & 0 & 0
+    \end{bmatrix}
+\end{equation*}
+
+\begin{equation*}
+    B= \begin{bmatrix}
+        0 \\ 0 \\ \vdots \\ 0 \\ 0 \\ -1
+    \end{bmatrix} \quad \quad D= \begin{bmatrix}
+        0 \\ 0 \\ \vdots \\ 0 \\ 0 \\ 1
+    \end{bmatrix}
+\end{equation*}
+
+\begin{equation*}
+    F=\begin{bmatrix}
+      0 & 0 & \cdots & 0 \\
+      0 & 0 & \cdots & 0 \\
+      \vdots & \vdots & \ddots & \vdots \\
+      0 & 0 & \cdots & 0 \\
+      -a_1 & -a_2 & \cdots & -a_n
+    \end{bmatrix}
+\end{equation*}
+
+considere el contorlador
+
+\begin{equation*}
+    u = r^{(n)}+K_{PID}\epsilon+K_s x
+\end{equation*}
+
+donde $K_{PID} = \begin{bmatrix}
+k_i & k_p & k_{d1} & k_{d2} & \cdots & k_{dn-1}
+\end{bmatrix}$ y $k_s$ es una ganancia de retroalimentacion de estados. Sustituyendo:
+
+\begin{equation*}
+    \dot{\epsilon}=A_e\epsilon+Fx+B_e(r^{(n)}+K_{PID}\epsilon+K_sx) + Dr^{(n)} = (A_e+B_e K_{PID})\epsilon + (F+B_e K_s)x 
+\end{equation*}
+
+Al legeir $K_{PID}$ de modo que 
+
+\begin{equation*}
+    R_e\{eig(F+B_e k_s)\}<0
+\end{equation*}
+
+y
+
+\begin{equation*}
+    R_e\{eig(F+B_eK_s)\}<0
+\end{equation*}
+
+o bien
+
+\begin{equation*}
+    F+B_eK_s=0
+\end{equation*}
+
+el sistema es asintoticamente estable
+
+\textbf{Ejemplo:} diseñe un PID generalizado para el sistema
+
+\begin{equation*}
+    \begin{aligned}
+        \dot{x}_1 =& x_2 \\
+    \dot{x}_2 =&2 x_1+3x_2\\
+    y =& x_1
+    \end{aligned}
+\end{equation*}
+

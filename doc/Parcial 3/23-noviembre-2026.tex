@@ -1,0 +1,115 @@
+\begin{flushright}
+  \fechaclase{23 de noviembre de 2026}
+\end{flushright}
+
+\subsection{SMC terminal con convergencia en tiempo prescrito}
+
+Sea el sistema SISO
+
+\begin{equation*}
+    \begin{aligned}
+        \dot{x}_1=&x_2\\
+        \dot{x}_2=&f(x,t)+u\\
+        y=&x_1
+    \end{aligned}
+\end{equation*}
+
+bajo el seguimiento de trayectorias para la referencia r, se tienen los errores
+
+\begin{equation*}
+    \begin{aligned}
+        e_1=&r-y=r-x_1\\
+        r_2=&\dot{r}-x_2
+    \end{aligned}
+\end{equation*}
+
+se desea que ambos errores sean iguales a cero en el instante $T$. Se define la trayectoria deseada para el error
+
+\begin{equation*}
+    \begin{aligned}
+        a=&e_1(0)\\
+        b=&e_2(0)\\
+        c=&2a+bT\\
+        c=&\frac{t}{T}
+    \end{aligned}
+\end{equation*}
+
+\begin{equation*}
+    e_1^*\begin{cases}
+        (1-\tau)^2(a+c\tau) & 0\leq t \leq T\\
+        0 & t \geq T
+    \end{cases}
+\end{equation*}
+
+\begin{equation*}
+    e_2^*=\dot{e}_1^*=\begin{cases}
+        b-\frac{2}{T}(3a+2bT)\tau + \frac{3}{T}c\tau^2 & 0 \leq t \leq T\\
+        0 & t \geq T
+    \end{cases}
+\end{equation*}
+
+\begin{equation*}
+    \ddot{e}_1^*=\begin{cases}
+        -\frac{2}{T^2}(3a+2bT)+\frac{6c}{T^2}\tau & 0 \leq t \leq T\\
+        0 & t\geq  T
+    \end{cases}
+\end{equation*}
+
+donde se tienen los errores de seguimiento para estas trayectorias
+
+\begin{equation*}
+    \begin{aligned}
+        \epsilon_1=e_1^*-e_1\\
+        \epsilon_2=e_2^*-e_2
+    \end{aligned}
+\end{equation*}
+
+para estabilizar estos errore sproponemos la superficie terminal
+
+\begin{equation*}
+    s_T=\epsilon_1+\frac{1}{m_T}<\epsilon_2>^\gamma \quad 1<\gamma<2
+\end{equation*}
+
+derivando la superficie
+
+\begin{equation*}
+    \begin{aligned}
+        \dot{s}_T=&\dot{\epsilon}_1+\frac{\gamma}{m_T}|\epsilon_2|^{\gamma-1}[\ddot{e}_1^*-\ddot{r}+f(x,t)+u]\\
+            =& \epsilon_2+\frac{\gamma}{m_T}|\epsilon_2|^{\gamma-1}[\ddot{e}_1^*-\ddot{r}+f(x,t)+u]
+    \end{aligned}
+\end{equation*}
+
+proponemos la funcion de Lyapunov $V_T=\frac{1}{2}s_T^2$ y derivamos
+
+\begin{equation*}
+    \begin{aligned}
+        \dot{V}=&s_T\dot{s}_T\\
+            =& s_T(\epsilon_2+\frac{\gamma}{^m_T}|\epsilon_2|^{\gamma-1}[\ddot{e}_2^*-\ddot{r}+f(x,t)])
+    \end{aligned}
+\end{equation*}
+
+multiplicando por $\frac{m_T}{\gamma}$ y divinedo entre $|\epsilon_2|^{\gamma-1}$
+
+\begin{equation*}
+    \frac{m_T}{\gamma|\epsilon_2|^{\gamma-1}}\dot{V}= s_T(\frac{m_T}{\gamma}<\epsilon_2>^{2-\gamma}+\ddot{e}_1^*-\ddot{r}-f(x,t)+u)
+\end{equation*}
+
+usando $|-\ddot{r}+f(x,t)|\leq F$
+
+\begin{equation*}
+    \dot{V} \leq \frac{\gamma|\epsilon_2|^{\gamma-1}}{m_T}s_T(\frac{m_T}{\gamma}<\epsilon_2>^{2-\gamma}+\ddot{e}_1^*+F+u)
+\end{equation*}
+
+al elegir
+
+\begin{equation*}
+    u=-\frac{m_T}{\gamma}<\epsilon_2>^{2-\gamma}-\ddot{e_1}^*-Ksign(s_T)
+\end{equation*}
+
+llegamos a
+
+\begin{equation*}
+    \dot{V} \leq - \frac{\gamma(K-F)}{m_T}|\epsilon_2|^{\gamma-1}|s_T|
+\end{equation*}
+
+mostrando que el controlador llega al error a cero en el momento T

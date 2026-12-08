@@ -1,0 +1,142 @@
+\subsection{Observador por modos deslizantes}
+
+\begin{flushright}
+  \fechaclase{4 de diciembre de 2026}
+\end{flushright}
+
+
+Sea el sistema no lineal
+
+\begin{equation*}
+    \begin{aligned}
+        \dot{x}=&Ax+\phi(x,u)+Bu\\
+        y=&Cx
+    \end{aligned}
+\end{equation*}
+
+Con las cotas
+
+\begin{equation*}
+    \begin{aligned}
+        |||\phi(x,u)||^2 \leq D , \quad & D>0\\
+        ||x||^2 \leq F , \quad & F>0\\
+    \end{aligned}
+\end{equation*}
+
+se propone una version discontinua del observador de Luenberger
+
+\begin{equation*}
+    \begin{aligned}
+        \dot{\hat{x}}=& A\hat{x}+Bu+K_L \sigma + K_N sign(\sigma)\\
+        \hat{y}=&C\hat{x}\\
+        \gamma=&y-\hat{y}\\
+        \sigma=&C e
+        e=&x-\hat{x}
+    \end{aligned}
+\end{equation*}
+
+donde la derivadad del error es
+
+\begin{equation*}
+    \begin{aligned}
+        \dot{e}=&\dot{x}-\dot{\hat{x}}\\
+        =&Ax+\phi(x,u)+Bu-(A\hat{x}+Bu+K_L \sigma + K_N sign(\sigma))\\
+        =&A(x-\hat{x})+\phi(x,u)-K_L \sigma - K_N sign(\sigma)\\
+        =&Ae+\phi(x,u)-K_L \sigma - K_N sign(\sigma)
+    \end{aligned}
+\end{equation*}
+
+proponemos la funicon de Lyapunov
+
+\begin{equation*}
+    V = e^TPe, \quad P>0
+\end{equation*}
+
+y derivamos
+
+\begin{equation*}
+    \begin{aligned}
+        \dot{V}=&\dot{e}^T P e + e^T P \dot{e} \\
+    =& (Ae+\phi(x,u)-K_L \sigma - K_N sign(\sigma))^T P e + e^T P (Ae+\phi(x,u)-K_L \sigma - K_N sign(\sigma)) \\
+    =& e^T (A^T P + P A) e + 2 e^T P (\phi(x,u)-K_L \sigma - K_N sign(\sigma))
+    \end{aligned}
+\end{equation*}
+
+dado que deseamos convergencia exponencial y reescribir el problema como una LMI, agregamos los términos.
+
+\begin{equation*}
+    \begin{aligned}
+        \dot{V}\leq  e^TP(A-K_LC)e + e^T(A-K_LC)^TPe + 2e^TP\phi -2e^TPK_N sign(\sigma) + 2\alpha e^T P e + \epsilon \phi^T I \phi - \epsilon \phi ^T I \phi
+    \end{aligned}
+\end{equation*}
+
+para valores $\alpha>0$ y $\epsilon>0$. Resultando
+
+\begin{equation*}
+    \dot{V} = \begin{bmatrix}
+        e \\
+        \phi
+    \end{bmatrix}^T \begin{bmatrix}
+        P(A-K_LC)+ (A-K_LC)^T P + 2\alpha P & P \\
+        P & -\epsilon I
+    \end{bmatrix} \begin{bmatrix}
+        e \\ 
+        \phi
+    \end{bmatrix}
+\end{equation*}
+
+\begin{equation*}
+    -2e^TPK_N sign(\sigma) - 2 \alpha e^TPe+ \epsilon\phi^TI\phi
+\end{equation*}
+
+hacer el cambio de variables
+
+\begin{equation*}
+    Q= \begin{bmatrix}
+        P(A-K_LC)+ (A-K_LC)^T P  & P \\
+        P & \epsilon I
+    \end{bmatrix}
+\end{equation*}
+
+al resolver el problema de LMI
+
+\begin{equation*}
+    Q<0 \quad \text{y} \quad P>0
+\end{equation*}
+
+tenemos 
+
+\begin{equation*}
+    \dot{V} \leq - \begin{bmatrix}
+        e \\ \phi
+    \end{bmatrix} ^T Q \begin{bmatrix}
+        e \\ \phi
+    \end{bmatrix} - 2 e^T P K_N sign(\sigma) + \epsilon \phi^T I \phi
+\end{equation*}
+
+teniendo en cuenta que
+
+\begin{equation*}
+    2e^TPK_N sign(\sigma) \geq M ||\sigma||
+\end{equation*}
+
+para $M>0$.
+
+\begin{equation*}
+    \begin{aligned}
+        \dot{V} &\leq - M ||\sigma|| + \epsilon||\phi||^2\\
+        &\leq - M ||\sigma|| + D
+    \end{aligned}
+\end{equation*}
+
+resolviendo la desigualdad diferencial
+
+\begin{equation*}
+    V \leq [V(0)- \frac{\epsilon D}{2 \alpha}]e^{-2\alpha t}+ \frac{\epsilon D}{2 \alpha}
+\end{equation*}
+
+despues de $t \to \infty$, se tiene que
+
+\begin{equation*}
+    V \leq \frac{\epsilon D}{ 2 \alpha}
+\end{equation*}

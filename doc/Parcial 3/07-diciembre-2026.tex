@@ -1,0 +1,42 @@
+Aplicadno la desigualdad de Rayleigh
+
+\begin{equation*}
+    \lambda_{min}||e||^2 \leq e^TPe = V \frac{\epsilon D^2}{2 \alpha}
+\end{equation*}
+
+\begin{equation*}
+    ||e||^2= \frac{\epsilon D}{\lambda_{min}(P)2\alpha}
+\end{equation*}
+
+\begin{equation*}
+    ||e|| \leq \sqrt{\frac{\epsilon D^2}{2\alpha \lambda_{min}(P)}}
+\end{equation*}
+
+Mostadno que el error permaece acotado. Finalmente, las ganancias del observador están dadas por:
+
+\begin{equation*}
+    \begin{bmatrix}
+        PA+A^TP- (FC+C^TF^T)+2\alpha P & P \\ P & - \epsilon I
+    \end{bmatrix} <0
+\end{equation*}
+
+\begin{equation*}
+    \begin{aligned}
+        P &> 0\\
+        \alpha &> 0\\
+        \epsilon &> 0\\
+        \mu &> 0\\
+        K_L &= P^{-1}F\\
+        K_N &= \frac{\mu}{2}P^{-1}C^T
+    \end{aligned}
+\end{equation*}
+
+\textbf{Diseñe un observador SMC para el sistema}
+
+\begin{equation*}
+    \begin{aligned}
+        \dot{x}_1=&x_2+sin(x_1+x_2)\\
+        \dot{x}_2=&-x_1-2x_2\\
+        y=&x_1
+    \end{aligned}
+\end{equation*}

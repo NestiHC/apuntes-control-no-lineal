@@ -1,0 +1,90 @@
+\begin{flushright}
+  \fechaclase{26 de noviembre de 2026}
+\end{flushright}
+
+\subsection{PID generalizado}
+
+Sea el sistema LTI SISO
+
+\begin{equation*}
+    \begin{aligned}
+        \dot{x}=&Ax+Bu\\
+        y=&Cx
+    \end{aligned}
+\end{equation*}
+
+con matrices de dimension adecuada, donde las matrices $A$ y $B$ están en forma canónica contorlable, es decir:
+
+\begin{equation*}
+    A=\begin{bmatrix}
+        0 & 1 & 0 & \cdots  & 0 \\
+        0 & 0 & 1 & \cdots  & 0 \\ 
+        \vdots & \vdots & \vdots & \ddots & \vdots \\
+        0 & 0 & 0 & \cdots & 1 \\
+        a_1 & a_2 & a_3 \cdots & a_n 
+    \end{bmatrix}
+\end{equation*}
+
+\begin{equation*}
+    C= \begin{bmatrix}
+        1 & 0 & 0 & \cdots & 0
+    \end{bmatrix}
+\end{equation*}
+
+considerando que el sistema es diferenciablemente plano, proponemos un esquema de seguimiento de trayectorias $r$, que genera un error de seguimiento
+
+\begin{equation*}
+    \begin{aligned}
+        e=&r-y\\
+        \dot{e}=&\dot{r}-\dot{y}\\
+        \vdots\\
+        e^{(n)}=&r^{(n)}-y^{(n)}
+    \end{aligned}
+\end{equation*}
+
+con el cmabio de variable
+
+\begin{equation*}
+    \begin{aligned}
+        e_1=&\iint\\
+        e_2 =& e\\
+        e_3 =& \dot{e}\\
+        \vdots\\
+        e_{n+1}=&e^{(n-1)}
+    \end{aligned}
+\end{equation*}
+
+derivando
+
+\begin{equation*}
+    \begin{aligned}
+        \dot{e}_1=&e_2\\
+        \dot{e}_2=&e_3\\
+        \dot{e}_3=&e_4\\
+        \vdots\\
+        \dot{e}_{n+1} =& e_n          
+    \end{aligned}
+\end{equation*}
+
+donde
+
+\begin{equation*}
+    e_n=r^{(n)}-y^{(n)}
+\end{equation*}
+
+como el sistema es diferenciablemente plano
+
+\begin{equation*}
+    e_n= r^{(n)}-[a_1x_2+a_2x_2+\cdots+a_nx_n]-u
+\end{equation*}
+
+de modo que
+
+\begin{equation*}
+    \begin{aligned}
+        \dot{e}_1=&e_2\\
+        \dot{e}_2=&e_3\\
+        \vdots\\
+        \dot{e}_{n+1}=&r^{(n)}-[a_1x_2+a_2x_2+\cdots+a_nx_n]-u
+    \end{aligned}
+\end{equation*}
